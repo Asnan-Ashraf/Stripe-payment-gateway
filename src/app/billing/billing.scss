@@ -1,0 +1,97 @@
+.billing-container {
+  max-width: 980px;
+  margin: 24px auto;
+  padding: 0 16px;
+}
+
+.card {
+  background: #fff;
+  border: 1px solid #e6e6e6;
+  border-radius: 12px;
+  padding: 16px;
+  margin-bottom: 20px;
+  box-shadow: 0 2px 7px rgba(0,0,0,.04);
+
+  h2 { margin-top: 0; }
+}
+
+.field {
+  margin-bottom: 12px;
+  display: flex;
+  flex-direction: column;
+
+  label { font-weight: 600; margin-bottom: 6px; }
+  input, select {
+    height: 38px;
+    border: 1px solid #d0d0d0;
+    border-radius: 8px;
+    padding: 0 10px;
+    outline: none;
+
+    &:focus { border-color: #635bff; }
+  }
+}
+
+button {
+  height: 40px;
+  border: none;
+  border-radius: 8px;
+  background: #635bff;
+  color: white;
+  padding: 0 16px;
+  cursor: pointer;
+
+  &.secondary {
+    background: #2f855a;
+  }
+  &.danger {
+    background: #c53030;
+  }
+  &:disabled { opacity: 0.6; cursor: default; }
+}
+
+.message { margin-top: 8px; }
+.message.error { color: #c53030; }
+
+.card-element {
+  border: 1px solid #d0d0d0;
+  border-radius: 8px;
+  padding: 12px;
+  background: #fafafa;
+  margin-bottom: 10px;
+}
+
+.grid.two {
+  display: grid;
+  gap: 14px;
+  grid-template-columns: 1fr 1fr;
+}
+
+.panel {
+  border: 1px dashed #d0d0d0;
+  border-radius: 10px;
+  padding: 12px;
+}
+
+.saved-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 0;
+  border-bottom: 1px solid #f0f0f0;
+
+  .muted { color: #888; margin-left: 6px; }
+  .badge {
+    margin-left: 8px;
+    font-size: 12px;
+    background: #ebf4ff;
+    color: #3b82f6;
+    border-radius: 999px;
+    padding: 2px 8px;
+  }
+}
+
+.row-actions {
+  display: flex;
+  gap: 8px;
+}

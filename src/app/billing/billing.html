@@ -1,0 +1,70 @@
+<div class="billing-container">
+  <h1>Billing</h1>
+
+  <!-- ============================= -->
+  <!-- SECTION 1: Subscribe to a plan -->
+  <!-- ============================= -->
+  <section class="card">
+    <h2>1) Subscribe to a plan (Stripe Checkout)</h2>
+
+    <form [formGroup]="checkoutForm" (ngSubmit)="startCheckout()">
+      <div class="field">
+        <label>Email</label>
+        <input type="email" formControlName="email" placeholder="you@example.com" />
+      </div>
+
+      <div class="field">
+        <label>Plan</label>
+        <select formControlName="planId">
+          <option *ngFor="let p of plans" [value]="p.id">{{ p.label }}</option>
+        </select>
+      </div>
+
+      <button type="submit" [disabled]="loading()">Proceed to Checkout</button>
+    </form>
+  </section>
+
+  <!-- ========================================== -->
+  <!-- SECTION 2: Manage multiple cards for a user -->
+  <!-- ========================================== -->
+  <section class="card">
+    <h2>2) Manage saved cards</h2>
+
+    <form [formGroup]="cardForm" (ngSubmit)="refreshCards()">
+      <div class="field">
+        <label>Email</label>
+        <input type="email" formControlName="email" placeholder="you@example.com" />
+      </div>
+      <div class="actions">
+        <button type="submit" [disabled]="loading()">Load Saved Cards</button>
+      </div>
+    </form>
+
+    <div class="grid two">
+      <div class="panel">
+        <h3>Add a new card</h3>
+        <div id="add-card-element" class="card-element"></div>
+        <button class="secondary" (click)="addCard()" [disabled]="loading()">Save Card</button>
+      </div>
+
+      <div class="panel">
+        <h3>Saved cards</h3>
+        <div *ngIf="cards.length === 0">No cards yet.</div>
+
+        <div *ngFor="let c of cards" class="saved-card">
+          <div>
+            <strong>{{ c.brand | titlecase }}</strong> •••• {{ c.last4 }}
+            <span class="muted">exp {{ c.exp_month }}/{{ c.exp_year }}</span>
+            <span *ngIf="defaultPaymentMethod === c.id" class="badge">Default</span>
+          </div>
+          <div class="row-actions">
+            <button (click)="setDefault(c.id)" [disabled]="defaultPaymentMethod === c.id || loading()">Set default</button>
+            <button class="danger" (click)="detachCard(c.id)" [disabled]="loading()">Remove</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <p class="message" [class.error]="msg() && msg().startsWith('❌')">{{ msg() }}</p>
+</div>

@@ -1,0 +1,61 @@
+.checkout-container {
+  max-width: 420px;
+  margin: 40px auto;
+  padding: 20px;
+  border: 1px solid #ddd;
+  border-radius: 12px;
+  background: #fff;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.05);
+
+  h2 {
+    text-align: center;
+    margin-bottom: 24px;
+    color: #333;
+  }
+
+  .form-group {
+    margin-bottom: 16px;
+    label {
+      display: block;
+      margin-bottom: 6px;
+      font-weight: 500;
+      color: #444;
+    }
+    input {
+      width: 100%;
+      padding: 8px 10px;
+      border-radius: 6px;
+      border: 1px solid #ccc;
+      outline: none;
+      &:focus {
+        border-color: #6772e5;
+      }
+    }
+  }
+
+  .card-element {
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    padding: 12px;
+  }
+
+  button {
+    width: 100%;
+    background: #6772e5;
+    color: #fff;
+    border: none;
+    border-radius: 6px;
+    padding: 10px;
+    font-size: 16px;
+    cursor: pointer;
+    &:disabled {
+      opacity: 0.6;
+    }
+  }
+
+  .message {
+    margin-top: 12px;
+    text-align: center;
+    color: #333;
+  }
+}
