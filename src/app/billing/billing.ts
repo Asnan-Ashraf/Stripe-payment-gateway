@@ -49,15 +49,17 @@ export class Billing implements AfterViewInit{
     });
   }
 
-  async ngAfterViewInit() {
+  ngAfterViewInit(): void {
+  (async () => {
     const stripe = await this.stripePromise;
     if (!stripe) return;
-
-    // Prepare Elements for "Add card" (Section 2)
+    
     this.elements = stripe.elements();
+
     this.addCardElement = this.elements.create('card', { hidePostalCode: true });
     this.addCardElement.mount('#add-card-element');
-  }
+  })();
+}
 
   // -----------------------------
   // SECTION 1 — Stripe Checkout

@@ -1,11 +1,9 @@
 import { Component, signal } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
-import { Playground } from "./playground/playground";
-import { Billing } from "./billing/billing";
 
 @Component({
   selector: 'app-root',
-  imports: [RouterOutlet, Playground, Billing],
+  imports: [RouterOutlet],
   templateUrl: './app.html',
   styleUrl: './app.scss'
 })

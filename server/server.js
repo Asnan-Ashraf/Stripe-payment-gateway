@@ -55,7 +55,7 @@ app.post("/create-checkout-session", async (req, res) => {
           price_data: {
             currency: "usd",
             product_data: { name: planLabel },
-            unit_amount: parseInt(amount, 10)
+            unit_amount: Number.parseInt(amount, 10)
           },
           quantity: 1
         }
