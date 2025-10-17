@@ -85,17 +85,12 @@ app.get("/cards", async (req, res) => {
       type: "card"
     });
 
-    res.json({
-      customerId: customer.id,
-      defaultPaymentMethod: customer.invoice_settings?.default_payment_method || null,
-      cards: pms.data.map(pm => ({
-        id: pm.id,
-        brand: pm.card.brand,
-        last4: pm.card.last4,
-        exp_month: pm.card.exp_month,
-        exp_year: pm.card.exp_year
-      }))
-    });
+    const cards = await stripe.paymentMethods.list({
+  customer: customer.id, // must be string like "cus_ABC123"
+  type: 'card'
+});
+
+    res.json(cards);
   } catch (err) {
     console.error("❌ List cards error:", err.message);
     res.status(400).json({ message: err.message });
